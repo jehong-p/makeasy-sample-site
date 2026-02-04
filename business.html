@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MAKEASY | For Business</title>
+  <meta name="description" content="MAKEASY — 선택을 설계합니다." />
+  <style>
+:root{
+  /* Brand */
+  --brand:#232F5F;            /* RGB(35, 47, 95) */
+  --brand-2:#2f3e7a;
+  --brand-3:#1a2346;
+
+  /* Light UI */
+  --bg:#ffffff;
+  --surface:#ffffff;
+  --surface-2:#f6f7fb;
+  --line:rgba(35,47,95,.14);
+  --line-2:rgba(35,47,95,.10);
+
+  --text:#0d1428;
+  --muted:rgba(13,20,40,.68);
+
+  --shadow:0 18px 55px rgba(35,47,95,.12);
+  --shadow-soft:0 10px 30px rgba(35,47,95,.10);
+
+  --radius:18px;
+  --max:1120px;
+
+  --accent:#5b6fb9;
+  --accent-2:#8ea0da;
+}
+
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Noto Sans KR", "Apple SD Gothic Neo", Arial, sans-serif;
+  color:var(--text);
+  line-height:1.65;
+  background:
+    radial-gradient(1000px 600px at 12% -10%, rgba(35,47,95,.10), transparent 55%),
+    radial-gradient(900px 560px at 95% 10%, rgba(35,47,95,.08), transparent 55%),
+    radial-gradient(800px 520px at 55% 110%, rgba(35,47,95,.06), transparent 55%),
+    var(--bg);
+  overflow-x:hidden;
+}
+
+a{color:inherit;text-decoration:none}
+.container{max-width:var(--max); margin:0 auto; padding:0 20px;}
+
+/* Top Nav */
+.nav{
+  position:sticky; top:0; z-index:50;
+  background: rgba(255,255,255,.86);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line-2);
+}
+.nav-inner{
+  display:flex; align-items:center; justify-content:space-between;
+  padding:14px 0;
+  gap:16px;
+}
+.brand{
+  display:flex; align-items:center; gap:10px;
+  font-weight:900;
+  letter-spacing:.2px;
+  color: var(--brand);
+}
+.brand-badge{
+  width:34px; height:34px; border-radius:10px;
+  background: linear-gradient(135deg, var(--brand), var(--brand-2));
+  box-shadow: 0 14px 34px rgba(35,47,95,.18);
+}
+.menu{
+  display:flex; align-items:center; gap:16px;
+  font-weight:800;
+  color:rgba(13,20,40,.72);
+}
+.menu a{
+  padding:10px 10px;
+  border-radius:12px;
+  transition: background .2s ease, color .2s ease, border-color .2s ease;
+  border:1px solid transparent;
+}
+.menu a:hover{
+  background: rgba(35,47,95,.05);
+  color: var(--brand);
+  border-color: rgba(35,47,95,.10);
+}
+.menu a.active{
+  color: var(--brand);
+  background: rgba(35,47,95,.06);
+  border-color: rgba(35,47,95,.14);
+}
+
+/* Hero */
+.hero{ padding:56px 0 18px; }
+.hero-grid{
+  display:grid;
+  grid-template-columns: 1.05fr .95fr;
+  gap:26px;
+  align-items:stretch;
+}
+.eyebrow{
+  display:inline-flex; align-items:center; gap:10px;
+  padding:8px 12px;
+  border-radius:999px;
+  border:1px solid rgba(35,47,95,.16);
+  background: rgba(35,47,95,.04);
+  color: rgba(35,47,95,.92);
+  font-weight:900;
+}
+.dot{
+  width:8px;height:8px;border-radius:999px;
+  background: var(--brand);
+  box-shadow: 0 0 0 6px rgba(35,47,95,.10);
+}
+h1{
+  margin:14px 0 10px;
+  font-size:44px;
+  line-height:1.12;
+  letter-spacing:-.6px;
+  color: var(--brand-3);
+}
+.sub{
+  margin:0;
+  font-size:17px;
+  color:var(--muted);
+  max-width: 62ch;
+}
+.cta-row{
+  margin-top:22px;
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+  align-items:center;
+}
+.btn{
+  display:inline-flex; align-items:center; justify-content:center;
+  padding:12px 16px;
+  border-radius:14px;
+  font-weight:900;
+  border:1px solid rgba(35,47,95,.18);
+  background: rgba(35,47,95,.04);
+  color: var(--brand-3);
+  cursor:pointer;
+  transition: transform .15s ease, background .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+.btn:hover{
+  transform: translateY(-1px);
+  background: rgba(35,47,95,.06);
+  border-color: rgba(35,47,95,.24);
+  box-shadow: var(--shadow-soft);
+}
+.btn.primary{
+  border:none;
+  background: linear-gradient(135deg, var(--brand), var(--brand-2));
+  color:#fff;
+  box-shadow: 0 18px 40px rgba(35,47,95,.18);
+}
+.btn.primary:hover{
+  box-shadow: 0 22px 48px rgba(35,47,95,.22);
+  background: linear-gradient(135deg, #2a3972, #34458b);
+}
+.btn.ghost{
+  background: #fff;
+  border: 1px solid rgba(35,47,95,.20);
+  color: var(--brand);
+}
+.btn.ghost:hover{ background: rgba(35,47,95,.04); }
+
+/* Cards */
+.card{
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1px solid var(--line-2);
+  box-shadow: var(--shadow);
+}
+.pad{ padding:18px; }
+.card-title{ margin:0 0 6px; font-weight:950; letter-spacing:.2px; color:var(--brand-3);}
+.card-desc{ margin:0; color:var(--muted); }
+
+/* Sections */
+.section{ padding:34px 0; }
+.section-title{
+  font-size:26px;
+  margin:0 0 10px;
+  letter-spacing:-.4px;
+  color:var(--brand-3);
+}
+.section-sub{
+  margin:0 0 18px;
+  color:var(--muted);
+  max-width: 90ch;
+}
+.grid-2{
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap:16px;
+  align-items:stretch;
+}
+.grid-3{
+  display:grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap:16px;
+  align-items:stretch;
+}
+
+.feature{
+  padding:18px;
+  border-radius: 18px;
+  background: var(--surface-2);
+  border: 1px solid rgba(35,47,95,.12);
+}
+.feature h4{ margin:0 0 8px; font-size:16px; display:flex; gap:10px; align-items:center; color:var(--brand-3);}
+.feature p{ margin:0; color:var(--muted); font-size:14px; }
+
+.icon{
+  width:28px; height:28px; border-radius:10px;
+  background: rgba(35,47,95,.10);
+  border:1px solid rgba(35,47,95,.16);
+  display:flex; align-items:center; justify-content:center;
+}
+.icon svg{ width:16px; height:16px; opacity:.95; }
+
+/* Infographic blocks */
+.infobox{
+  padding:18px;
+  border-radius: 18px;
+  background: var(--surface-2);
+  border:1px solid rgba(35,47,95,.12);
+  overflow:hidden;
+  position:relative;
+}
+.infobox:before{
+  content:"";
+  position:absolute; inset:-70px -90px auto auto;
+  width:240px; height:240px;
+  background: radial-gradient(circle at 30% 30%, rgba(35,47,95,.12), transparent 60%);
+  transform: rotate(10deg);
+  pointer-events:none;
+}
+.infobox h3{ margin:0 0 8px; font-size:18px; color:var(--brand-3); }
+.infobox p{ margin:0; color:var(--muted); font-size:14px; }
+
+/* Steps / Flow */
+.flow{
+  display:grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap:12px;
+  margin-top:10px;
+}
+.step{
+  padding:14px;
+  border-radius: 16px;
+  background: var(--surface-2);
+  border:1px solid rgba(35,47,95,.12);
+  position:relative;
+  min-height: 112px;
+}
+.step b{ display:block; font-size:13px; letter-spacing:.2px; margin-bottom:6px; color:var(--brand-3);}
+.step span{ color:var(--muted); font-size:13px; }
+.num{
+  width:34px;height:34px;border-radius:14px;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:950;
+  background: rgba(35,47,95,.10);
+  border:1px solid rgba(35,47,95,.18);
+  margin-bottom:10px;
+  color: var(--brand);
+}
+
+/* Callout */
+.callout{
+  padding:18px;
+  border-radius: 18px;
+  border:1px solid rgba(35,47,95,.16);
+  background: linear-gradient(135deg, rgba(35,47,95,.10), rgba(35,47,95,.04));
+}
+.help{ font-size:12px; color:var(--muted); margin-top:10px; }
+
+/* Form */
+.form{ display:grid; gap:12px; }
+.field{ display:grid; gap:6px; }
+label{ font-weight:900; font-size:13px; color:var(--brand-3); }
+input, select, textarea{
+  width:100%;
+  padding:12px 12px;
+  border-radius:14px;
+  border:1px solid rgba(35,47,95,.18);
+  background:#fff;
+  color: var(--text);
+  outline:none;
+}
+textarea{ min-height: 120px; resize: vertical; }
+.row{ display:grid; grid-template-columns: 1fr 1fr; gap:12px; }
+.checkbox{
+  display:flex; gap:10px; align-items:flex-start;
+  padding:12px;
+  border-radius: 14px;
+  border:1px solid rgba(35,47,95,.16);
+  background: rgba(35,47,95,.03);
+}
+.checkbox input{ width:18px; height:18px; margin-top:2px; }
+.notice{
+  margin-top:12px;
+  padding:12px 14px;
+  border-radius: 14px;
+  border:1px solid rgba(35,47,95,.16);
+  background: rgba(35,47,95,.03);
+  color: var(--muted);
+  display:none;
+}
+
+/* Scroll reveal */
+.reveal{
+  opacity:0;
+  transform: translateY(14px);
+  transition: opacity .75s ease, transform .75s ease;
+}
+.reveal.show{ opacity:1; transform: translateY(0); }
+
+.footer{
+  padding:28px 0 40px;
+  border-top:1px solid rgba(35,47,95,.12);
+  color:var(--muted);
+  margin-top:22px;
+  background: #fff;
+}
+.footer-row{
+  display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap;
+}
+.footer strong{ color:var(--brand-3); }
+
+@media (max-width: 980px){
+  .hero-grid{ grid-template-columns: 1fr; }
+  h1{ font-size:36px; }
+  .grid-2, .grid-3{ grid-template-columns: 1fr; }
+  .flow{ grid-template-columns: 1fr; }
+  .row{ grid-template-columns: 1fr; }
+  .menu{ gap:8px; }
+  .menu a{ padding:10px 8px; }
+}
+</style>
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-badge" aria-hidden="true"></span>
+        <span>MAKEASY</span>
+      </a>
+      <nav class="menu" aria-label="Primary">
+        <a class="" href="index.html">About</a>
+        <a class="active" href="business.html">For Business</a>
+        <a class="" href="public.html">For Public Sector</a>
+        <a class="" href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="reveal">
+      <div class="eyebrow"><span class="dot" aria-hidden="true"></span>Export Strategy & Market Entry</div>
+      <h1>해외 진출,<br/>결정부터 다시 설계합니다</h1>
+      <p class="sub">국가 선정부터 시장·경쟁·진입 분석, 전략 도출과 실행까지 연결합니다.</p>
+      <div class="cta-row">
+        <a class="btn primary" href="contact.html">해외 진출 상황 이야기하기</a>
+        <a class="btn ghost" href="#framework">Framework 보기</a>
+      </div>
+    </div>
+
+    <aside class="card pad reveal">
+      <h3 class="card-title">프로세스 한 장 요약</h3>
+      <p class="card-desc">진출 성공 확률을 높이는 것은 ‘정보’가 아니라 ‘선택의 구조’입니다.</p>
+      <div style="height:12px"></div>
+
+      <div class="infobox" style="padding:14px;">
+        <h3 style="margin-bottom:4px;">국가 → 시장 → 전략 → 실행</h3>
+        <p>초기 선택을 명확히 하면 이후 실행이 빨라집니다.</p>
+        <div style="height:10px"></div>
+        <svg viewBox="0 0 720 160" width="100%" height="140" aria-hidden="true">
+          <defs>
+            <linearGradient id="busLine" x1="0" x2="1">
+              <stop offset="0" stop-color="#232F5F" stop-opacity="0.95"/>
+              <stop offset="1" stop-color="#5b6fb9" stop-opacity="0.75"/>
+            </linearGradient>
+          </defs>
+          <g fill="none" stroke="rgba(35,47,95,.18)" stroke-width="2">
+            <path d="M50 92 H670"/>
+          </g>
+          <g fill="#232F5F">
+            <circle cx="130" cy="92" r="8"/>
+            <circle cx="290" cy="92" r="8" opacity=".9"/>
+            <circle cx="450" cy="92" r="8" opacity=".82"/>
+            <circle cx="610" cy="92" r="8" opacity=".74"/>
+          </g>
+          <g stroke="url(#busLine)" stroke-width="4" stroke-linecap="round" fill="none">
+            <path d="M138 92 H282"/>
+            <path d="M298 92 H442"/>
+            <path d="M458 92 H602"/>
+          </g>
+          <g fill="#1a2346" font-size="12" font-weight="900" text-anchor="middle">
+            <text x="130" y="126">국가 선정</text>
+            <text x="290" y="126">시장/경쟁</text>
+            <text x="450" y="126">진입 전략</text>
+            <text x="610" y="126">바이어/미팅</text>
+          </g>
+        </svg>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section class="section" id="framework">
+  <div class="container">
+    <div class="reveal">
+      <h2 class="section-title">Export Strategy Framework</h2>
+      <p class="section-sub">해외 진출을 ‘시도’가 아니라 성공 확률이 있는 선택으로 만듭니다.</p>
+    </div>
+
+    <div class="flow">
+      <div class="step reveal">
+        <div class="num">1</div>
+        <b>진출 국가 선정</b>
+        <span>시장·수요·규제·리스크를 비교해 우선순위를 도출합니다.</span>
+      </div>
+      <div class="step reveal">
+        <div class="num">2</div>
+        <b>시장·경쟁·진입 분석</b>
+        <span>진입 장벽과 유통 구조를 ‘가능성 중심’으로 정리합니다.</span>
+      </div>
+      <div class="step reveal">
+        <div class="num">3</div>
+        <b>맞춤형 전략 설계</b>
+        <span>진입 방식·포지셔닝·로드맵을 실행 단위로 설계합니다.</span>
+      </div>
+      <div class="step reveal">
+        <div class="num">4</div>
+        <b>바이어/미팅 실행</b>
+        <span>전략과 연결된 바이어를 선별하고 미팅을 기획·주선합니다.</span>
+      </div>
+    </div>
+
+    <div style="height:16px"></div>
+
+    <div class="grid-2">
+      <div class="feature reveal">
+        <h4>
+          <span class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M4 7h16M4 12h10M4 17h16" stroke="#232F5F" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </span>
+          무엇을 할지보다 ‘왜’가 먼저입니다
+        </h4>
+        <p>바이어보다 먼저, “왜 이 시장인가”를 설계합니다.</p>
+      </div>
+
+      <div class="infobox reveal">
+        <h3>시장 비교 (샘플 시각화)</h3>
+        <p>여러 후보국을 한 화면에서 비교하도록 구조화합니다.</p>
+        <div style="height:10px"></div>
+        <svg viewBox="0 0 720 170" width="100%" height="170" aria-hidden="true">
+          <defs>
+            <linearGradient id="cmp" x1="0" x2="0" y1="0" y2="1">
+              <stop offset="0" stop-color="#232F5F" stop-opacity="0.95"/>
+              <stop offset="1" stop-color="#5b6fb9" stop-opacity="0.35"/>
+            </linearGradient>
+          </defs>
+          <g fill="none" stroke="rgba(35,47,95,.18)" stroke-width="2">
+            <path d="M60 140 H680"/>
+            <path d="M60 110 H680" opacity=".5"/>
+            <path d="M60 80 H680" opacity=".35"/>
+            <path d="M60 50 H680" opacity=".25"/>
+          </g>
+          <g fill="url(#cmp)">
+            <rect x="110" y="74" width="90" height="66" rx="14"/>
+            <rect x="250" y="58" width="90" height="82" rx="14" opacity=".92"/>
+            <rect x="390" y="42" width="90" height="98" rx="14" opacity=".86"/>
+            <rect x="530" y="64" width="90" height="76" rx="14" opacity=".80"/>
+          </g>
+          <g fill="#1a2346" font-size="12" font-weight="900" text-anchor="middle">
+            <text x="155" y="158">A국</text>
+            <text x="295" y="158">B국</text>
+            <text x="435" y="158">C국</text>
+            <text x="575" y="158">D국</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <div style="height:18px"></div>
+    <div class="callout reveal">
+      <h2 class="section-title" style="margin-bottom:6px;">해외 진출은 실행보다 ‘초기 선택’이 성과를 좌우합니다</h2>
+      <p class="section-sub" style="margin-bottom:14px;">지금의 상황을 알려주세요. 가장 적합한 방향을 함께 고민하겠습니다.</p>
+      <a class="btn primary" href="contact.html">상황 전달하기</a>
+    </div>
+  </div>
+</section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-row">
+      <div><strong>MAKEASY</strong> · 선택을 설계합니다</div>
+      <div>© <span id="y"></span> MAKEASY. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('y').textContent = new Date().getFullYear();
+    const els = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting){ e.target.classList.add('show'); io.unobserve(e.target); }
+      });
+    }, {threshold: 0.12});
+    els.forEach(el=>io.observe(el));
+
+    
+  </script>
+</body>
+</html>
